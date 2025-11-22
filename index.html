@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Arena - Premium Game Store</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <!-- Google Fonts: Rajdhani for that "Tech/Gamer" look -->
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Rajdhani', 'sans-serif'],
+                    },
+                    colors: {
+                        // The deep purple/blue palette from your image
+                        gaming: {
+                            bg: '#0f0c29',      // Deep purple/black bg
+                            card: '#1a1b2e',    // Dark blue-grey for cards
+                            accent: '#6d28d9',  // Purple accent
+                            secondary: '#302b63',
+                            highlight: '#ffd700', // Gold/Yellow for badges
+                            text: '#e2e8f0'
+                        }
+                    },
+                    backgroundImage: {
+                        'hero-pattern': "url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-1.2.1&auto=format&fit=crop&w=2000&q=80')",
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0f0c29;
+            background-image: 
+                radial-gradient(at 0% 0%, hsla(253,16%,7%,1) 0, transparent 50%), 
+                radial-gradient(at 50% 0%, hsla(225,39%,30%,1) 0, transparent 50%), 
+                radial-gradient(at 100% 0%, hsla(339,49%,30%,1) 0, transparent 50%);
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        h1, h2, h3, .font-display {
+            font-family: 'Rajdhani', sans-serif;
+        }
+
+        /* Diagonal stripes background effect */
+        .bg-stripes {
+            background-image: linear-gradient(45deg, rgba(255, 255, 255, 0.03) 25%, transparent 25%, transparent 50%, rgba(255, 255, 255, 0.03) 50%, rgba(255, 255, 255, 0.03) 75%, transparent 75%, transparent);
+            background-size: 20px 20px;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0f0c29; }
+        ::-webkit-scrollbar-thumb { background: #302b63; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #6d28d9; }
+
+        /* Card Hover */
+        .tournament-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .tournament-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px -10px rgba(109, 40, 217, 0.5);
+        }
+        
+        /* Yellow Badge Glow */
+        .badge-yellow {
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col overflow-x-hidden">
+
+    <!-- Navbar -->
+    <nav class="fixed top-0 w-full z-50 bg-[#0f0c29]/90 backdrop-blur-md border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <div class="flex items-center gap-2 cursor-pointer">
+                    <div class="w-10 h-10 bg-gradient-to-br from-purple-600 to-blue-600 rounded-lg flex items-center justify-center transform rotate-3 shadow-lg">
+                        <i class="ph-bold ph-trophy text-white text-xl"></i>
+                    </div>
+                    <span class="font-display font-bold text-2xl tracking-wide text-white uppercase">Elite<span class="text-purple-500">Arena</span></span>
+                </div>
+                
+                <!-- Navbar Items REMOVED as requested -->
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="pt-24 pb-12 px-4 sm:px-6 lg:px-8 max-w-[1400px] mx-auto w-full">
+        
+        <!-- Hero Section -->
+        <div class="relative w-full rounded-3xl overflow-hidden bg-gaming-card border border-white/5 shadow-2xl mb-12">
+            <!-- Background Image -->
+            <div class="absolute inset-0">
+                <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80" class="w-full h-full object-cover opacity-60 mix-blend-overlay">
+                <!-- Purple Gradient Overlay -->
+                <div class="absolute inset-0 bg-gradient-to-r from-[#0f0c29] via-[#0f0c29]/80 to-purple-900/40"></div>
+                <!-- Diagonal Stripes -->
+                <div class="absolute inset-0 bg-stripes opacity-20"></div>
+            </div>
+
+            <div class="relative z-10 flex flex-col md:flex-row items-center p-8 md:p-12 gap-10">
+                <!-- Poster Image Removed Here -->
+
+                <!-- Right: Text Content -->
+                <div class="flex-1 text-center md:text-left">
+                    <div class="flex items-center justify-center md:justify-start gap-3 mb-4">
+                        <span class="bg-white/10 text-white text-xs font-bold px-2 py-1 rounded uppercase tracking-wider border border-white/10">345k Downloads</span>
+                        <div class="flex gap-1">
+                            <i class="ph-fill ph-windows-logo text-gray-400"></i>
+                            <i class="ph-fill ph-android-logo text-gray-400"></i>
+                            <i class="ph-fill ph-apple-logo text-gray-400"></i>
+                        </div>
+                    </div>
+                    
+                    <h1 class="text-4xl md:text-6xl font-black font-display text-white mb-4 leading-none uppercase italic">
+                        Discover Endless Fun!<br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-500">Games</span>
+                    </h1>
+                    
+                    <p class="text-gray-300 max-w-xl mb-8 text-lg">
+                        The best exclusive offers for mobile games in one place.
+                    </p>
+
+                    <!-- Stats Row -->
+                    <div class="flex flex-wrap items-center justify-center md:justify-start gap-8 p-4 bg-white/5 rounded-2xl border border-white/5 backdrop-blur-sm">
+                        <div>
+                            <div class="flex items-center gap-2 text-purple-400 mb-1">
+                                <i class="ph-fill ph-download-simple text-xl"></i>
+                                <span class="font-bold text-2xl font-display text-white">50M+</span>
+                            </div>
+                            <span class="text-xs text-gray-400 uppercase tracking-wide">Total Downloads</span>
+                        </div>
+                        <div class="w-px h-10 bg-white/10"></div>
+                        <div>
+                            <div class="flex items-center gap-2 text-pink-400 mb-1">
+                                <i class="ph-fill ph-star text-xl"></i>
+                                <span class="font-bold text-2xl font-display text-white">4.9</span>
+                            </div>
+                            <span class="text-xs text-gray-400 uppercase tracking-wide">Avg Rating</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filters Section -->
+        <div class="mb-8">
+            <h2 class="text-xl font-bold font-display text-white mb-2 uppercase tracking-wide">Available Games</h2>
+            <p class="text-gray-400 text-sm mb-6">Latest versions and updates ready to install</p>
+            
+            <div class="flex overflow-x-auto gap-2 pb-2 scrollbar-hide">
+                <button class="px-6 py-2 rounded-lg bg-purple-600 text-white font-bold text-sm uppercase tracking-wide shadow-lg shadow-purple-600/20 whitespace-nowrap">All Games</button>
+            </div>
+        </div>
+
+        <!-- Game Grid -->
+        <div id="gameGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+            <!-- Cards will be injected here -->
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gaming-card border-t border-white/5 py-12 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <div class="flex items-center justify-center gap-2 mb-4 opacity-50">
+                <i class="ph-bold ph-trophy text-2xl"></i>
+                <span class="font-display font-bold text-xl uppercase">Elite Arena</span>
+            </div>
+            <p class="text-gray-500 text-sm">&copy; 2025 Elite Arena Gaming. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Game Download Data
+        const games = [
+            { 
+                id: 1, 
+                title: "Fortnite Mobile",
+                category: "Battle Royale",
+                version: "v28.0",
+                desc: "The #1 Battle Royale game on mobile. Build, fight, and survive.",
+                size: "2.4 GB",
+                rating: "4.8",
+                downloads: "10M+",
+                image: "https://images.unsplash.com/photo-1589241062272-c0a3f5d7634d?auto=format&fit=crop&w=800&q=80"
+            },
+            { 
+                id: 2, 
+                title: "Call of Duty: Mobile",
+                category: "Shooter",
+                version: "v1.0.39",
+                desc: "Console quality HD gaming on your phone with customizable controls.",
+                size: "2.8 GB",
+                rating: "4.9",
+                downloads: "100M+",
+                image: "https://images.unsplash.com/photo-1628151016004-e3c50810d7a9?auto=format&fit=crop&w=800&q=80"
+            },
+            { 
+                id: 3, 
+                title: "Genshin Impact",
+                category: "RPG",
+                version: "v4.4",
+                desc: "Step into Teyvat, a vast world teeming with life and elemental energy.",
+                size: "15 GB",
+                rating: "4.7",
+                downloads: "50M+",
+                image: "https://images.unsplash.com/photo-1632313620268-c51b70275817?auto=format&fit=crop&w=800&q=80"
+            },
+            { 
+                id: 4, 
+                title: "PUBG Mobile",
+                category: "Battle Royale",
+                version: "v3.1",
+                desc: "Epic battle royale action. Survive the 100-player classic mode.",
+                size: "1.9 GB",
+                rating: "4.5",
+                downloads: "500M+",
+                image: ""
+            },
+            { 
+                id: 5, 
+                title: "Asphalt 9: Legends",
+                category: "Racing",
+                version: "v4.1.0",
+                desc: "Tear up the asphalt and become the next legend of the track.",
+                size: "2.1 GB",
+                rating: "4.6",
+                downloads: "50M+",
+                image: "https://images.unsplash.com/photo-1599457382197-820d65b86763?auto=format&fit=crop&w=800&q=80"
+            },
+            { 
+                id: 6, 
+                title: "Minecraft PE",
+                category: "Arcade",
+                version: "v1.20.50",
+                desc: "Explore infinite worlds and build everything from homes to castles.",
+                size: "950 MB",
+                rating: "4.9",
+                downloads: "20M+",
+                image: ""
+            },
+            { 
+                id: 7, 
+                title: "Apex Legends Mobile",
+                category: "Action",
+                version: "v2.0",
+                desc: "Strategic battle royale shooter featuring legendary characters.",
+                size: "3.5 GB",
+                rating: "4.4",
+                downloads: "15M+",
+                image: ""
+            },
+            { 
+                id: 8, 
+                title: "Roblox",
+                category: "Adventure",
+                version: "v2.6",
+                desc: "The ultimate virtual universe that lets you create and play.",
+                size: "150 MB",
+                rating: "4.5",
+                downloads: "1B+",
+                image: ""
+            }
+        ];
+
+        const gameGrid = document.getElementById('gameGrid');
+
+        function createCard(game) {
+            return `
+                <div class="tournament-card bg-gaming-card rounded-2xl overflow-hidden border border-white/5 flex flex-col h-full group relative">
+                    
+                    <!-- Image Header with Rating Overlay -->
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="${game.image}" alt="${game.title}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#1a1b2e] via-transparent to-transparent"></div>
+                        
+                        <!-- Rating Badge (Replaces Timer) -->
+                        <div class="absolute top-3 left-3 bg-black/60 backdrop-blur-md border border-white/10 rounded-lg px-2 py-1 flex items-center gap-2">
+                            <i class="ph-fill ph-star text-yellow-400 text-xs"></i>
+                            <span class="text-white text-xs font-mono tracking-widest font-bold">${game.rating}</span>
+                        </div>
+                    </div>
+
+                    <!-- Category Tag (Floating overlap) -->
+                    <div class="px-5 -mt-4 relative z-10 flex justify-between items-end">
+                        <div class="bg-gray-800 text-white text-xs font-bold px-3 py-1 rounded border border-gray-700 flex items-center gap-1 shadow-lg">
+                            <i class="ph-fill ph-game-controller"></i> ${game.category}
+                        </div>
+                        <div class="bg-yellow-400 text-black text-[10px] font-black px-2 py-1 rounded uppercase">
+                            FREE
+                        </div>
+                    </div>
+
+                    <!-- Content -->
+                    <div class="p-5 pt-4 flex-1 flex flex-col">
+                        <!-- Version Text Removed -->
+                        <h3 class="text-lg font-bold text-white leading-tight mb-2 group-hover:text-purple-400 transition-colors line-clamp-1">${game.title}</h3>
+                        <p class="text-gray-400 text-xs leading-relaxed mb-4 line-clamp-2">${game.desc}</p>
+                        
+                        <!-- Footer Actions -->
+                        <div class="mt-auto flex items-center justify-between gap-3">
+                            <!-- Size Badge -->
+                            <div class="badge-yellow bg-white/5 text-gray-300 border border-white/10 px-3 py-1.5 rounded-lg font-bold text-xs flex items-center gap-1">
+                                <i class="ph-bold ph-hard-drives"></i> ${game.size}
+                            </div>
+                            
+                            <!-- Action Button -->
+                            <button onclick="downloadGame(this)" class="flex-1 bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs py-2 rounded-lg transition-all uppercase tracking-wide flex items-center justify-center gap-1 shadow-lg shadow-purple-600/20">
+                                <i class="ph-bold ph-download-simple"></i> Download
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Footer Info (Downloads) -->
+                    <div class="px-5 pb-4 pt-0 flex items-center justify-between border-t border-white/5 mt-2 pt-3">
+                        <div class="flex items-center gap-2 text-xs text-gray-400">
+                             <i class="ph-fill ph-android-logo"></i>
+                             <i class="ph-fill ph-apple-logo"></i>
+                        </div>
+                        <span class="text-[10px] text-blue-400 font-bold flex items-center gap-1">
+                            <i class="ph-fill ph-arrow-fat-lines-down"></i> ${game.downloads}
+                        </span>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Render
+        games.forEach(g => {
+            gameGrid.innerHTML += createCard(g);
+        });
+
+        // Simulation
+        window.downloadGame = function(btn) {
+            const original = btn.innerHTML;
+            btn.innerHTML = `<i class="ph ph-spinner animate-spin"></i>`;
+            
+            setTimeout(() => {
+                btn.innerHTML = 'Starting...';
+                btn.classList.add('bg-green-600', 'hover:bg-green-500');
+                btn.classList.remove('bg-purple-600', 'hover:bg-purple-500');
+                
+                setTimeout(() => {
+                     btn.innerHTML = original;
+                     btn.classList.add('bg-purple-600', 'hover:bg-purple-500');
+                     btn.classList.remove('bg-green-600', 'hover:bg-green-500');
+                }, 2000);
+            }, 1000);
+        }
+
+    </script>
+</body>
+</html>
